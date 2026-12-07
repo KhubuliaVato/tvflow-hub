@@ -1,0 +1,22 @@
+# Bridge for HUB builds <= 2.0.x, which look for their own updates in this repository.
+# Tagging here republishes the current 1flow-hub build, so those old copies can update once and
+# from then on follow the real repository (KhubuliaVato/1flow-hub).
+name: bridge
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the current HUB build
+        run: curl -fsSL -o 1FlowHub.zip "https://github.com/KhubuliaVato/1flow-hub/releases/latest/download/1FlowHub.zip"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: 1FlowHub.zip
+          name: 1Flow HUB ${{ github.ref_name }}
+          body: |
+            Update bridge. From this version on, 1Flow HUB updates itself from
+            https://github.com/KhubuliaVato/1flow-hub
